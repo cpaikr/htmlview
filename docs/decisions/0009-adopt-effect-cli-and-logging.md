@@ -26,7 +26,7 @@ is not a compatibility requirement.
 
 The [Effect Solutions CLI guide](https://www.effect.solutions/cli) is
 non-normative composition guidance. The
-[pinned Effect source](https://github.com/Effect-TS/effect/tree/3e4abbcb0d0e9a5e82b6b88c7ef7ab69900105ec/packages/effect/src/unstable/cli)
+[pinned Effect source](https://github.com/Effect-TS/effect/tree/3c495ae7c96d43bfc3b8020250562a194c2c895e/packages/effect/src/unstable/cli)
 is the behavioral authority. Logging follows the pinned
 [Effect Logger API](https://effect-ts.github.io/effect/effect/Logger.ts.html);
 no documentation example overrides captured-channel tests for this prerelease.
@@ -42,7 +42,8 @@ add a compatibility parser or pre-parser.
 Adopt Effect CLI's native global behavior:
 
 - `--help`/`-h`, `--version`/`-v`, `--completions`, and `--log-level` are
-  available as Effect defines them;
+  the built-ins enabled through `CliConfig`. The interactive `--wizard`
+  introduced after beta.98 stays disabled so commands never prompt.
 - a custom global `--json` setting selects JSON for domain output;
 - no arguments still execute htmlview's compact state-oriented home command;
 - command examples put flags before positional arguments and do not establish

@@ -1,8 +1,8 @@
 overrides:
-  "@effect/platform-node": 4.0.0-beta.98
-  "@effect/platform-node-shared": 4.0.0-beta.98
-  "@effect/vitest": 4.0.0-beta.98
-  effect: 4.0.0-beta.98
+  "@effect/platform-node": 4.0.0-beta.107
+  "@effect/platform-node-shared": 4.0.0-beta.107
+  "@effect/vitest": 4.0.0-beta.107
+  effect: 4.0.0-beta.107
 
 allowBuilds:
   esbuild@0.25.12: true

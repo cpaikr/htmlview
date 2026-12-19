@@ -69,18 +69,18 @@ annotation runtime work.
 
 ## Version and package decisions
 
-| Decision              | Accepted choice                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------ |
-| Effect version        | Exact `4.0.0-beta.98` pins for core, Vitest, and Node platform                                   |
-| Canonical source      | `Effect-TS/effect` tag `effect@4.0.0-beta.98`, commit `3e4abbcb0d0e9a5e82b6b88c7ef7ab69900105ec` |
-| Runtime integration   | Only `@effect/platform-node/NodeRuntime`; native Node leaf adapters remain                       |
-| Production package    | Two minified ESM executables and linked external maps without embedded sources                   |
-| Module/type surface   | None; this is a bin-only package, so internal declarations are not shipped                       |
-| Runtime dependencies  | TOON and MIME stay external; Effect and audited transitive packages are bundled                  |
-| Test runners          | Vitest/`@effect/vitest` for TypeScript, Node for E2E, Playwright for browsers                    |
-| Language-service gate | Exact plugin pin and explicit strict diagnostics; no consumer lifecycle hook                     |
-| CLI                   | Pinned `effect/unstable/cli` is the sole parser, help generator, and dispatcher                  |
-| Logging               | Effect Logger to foreground stderr and bounded private supervisor JSONL                          |
+| Decision              | Accepted choice                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| Effect version        | Exact `4.0.0-beta.107` pins for core, Vitest, and Node platform                                   |
+| Canonical source      | `Effect-TS/effect` tag `effect@4.0.0-beta.107`, commit `3c495ae7c96d43bfc3b8020250562a194c2c895e` |
+| Runtime integration   | Only `@effect/platform-node/NodeRuntime`; native Node leaf adapters remain                        |
+| Production package    | Two minified ESM executables and linked external maps without embedded sources                    |
+| Module/type surface   | None; this is a bin-only package, so internal declarations are not shipped                        |
+| Runtime dependencies  | TOON, MIME and parse5 stay external. Effect and the Node platform packages are bundled            |
+| Test runners          | Vitest/`@effect/vitest` for TypeScript, Node for E2E, Playwright for browsers                     |
+| Language-service gate | Exact plugin pin and explicit strict diagnostics; no consumer lifecycle hook                      |
+| CLI                   | Pinned `effect/unstable/cli` is the sole parser, help generator, and dispatcher                   |
+| Logging               | Effect Logger to foreground stderr and bounded private supervisor JSONL                           |
 
 The build rejects undeclared external imports and changes to the licensed
 bundled dependency set. The tarball contains exactly two executable entries,
@@ -147,7 +147,7 @@ Completed result:
    option and `--fields` scoped to the no-argument home command. Follow the
    [Effect Solutions CLI guide](https://www.effect.solutions/cli) as
    non-normative composition guidance. The
-   [exact pinned source](https://github.com/Effect-TS/effect/tree/3e4abbcb0d0e9a5e82b6b88c7ef7ab69900105ec/packages/effect/src/unstable/cli)
+   [exact pinned source](https://github.com/Effect-TS/effect/tree/3c495ae7c96d43bfc3b8020250562a194c2c895e/packages/effect/src/unstable/cli)
    is authoritative for behavior.
 3. Accept Effect CLI's native `--help`/`-h`, `--version`/`-v`,
    `--completions`, and `--log-level` behavior. Native help/version are text;

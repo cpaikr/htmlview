@@ -77,21 +77,21 @@
   },
   "devDependencies": {
     "@effect/language-service": "0.87.0",
-    "@effect/platform-node": "4.0.0-beta.98",
-    "@effect/vitest": "4.0.0-beta.98",
+    "@effect/platform-node": "4.0.0-beta.107",
+    "@effect/vitest": "4.0.0-beta.107",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.61.1",
     "@toon-format/spec": "4.4.0",
     "@types/mime-types": "3.0.1",
     "@types/node": "22.20.1",
-    "effect": "4.0.0-beta.98",
+    "effect": "4.0.0-beta.107",
     "esbuild": "0.28.1",
-    "eslint": "10.7.0",
+    "eslint": "10.17.0",
     "globals": "17.7.0",
     "marked": "18.0.6",
     "prettier": "3.9.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.64.0",
-    "vitest": "4.1.10"
+    "typescript-eslint": "8.76.0",
+    "vitest": "4.1.12"
   }
 }

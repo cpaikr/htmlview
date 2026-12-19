@@ -1,17 +1,17 @@
 # Third-party notices
 
-The executable bundles include these MIT-licensed packages:
+The executable bundles include these MIT-licensed packages and components:
 
 - `effect`, `@effect/platform-node`, and `@effect/platform-node-shared`
   (copyright 2023 Effectful Technologies Inc)
-- `fast-check` (copyright 2017 Nicolas DUBIEN)
-- `pure-rand` (copyright 2018 Nicolas DUBIEN)
-- `toml` (copyright 2012 Michelle Tilley)
+- Path functions adapted from Node.js by Effect
+  (copyright Node.js contributors. All rights reserved.)
+- Effect's TOML parser based on `toml` (copyright 2012 Michelle Tilley)
 
-The executable bundles also include these ISC-licensed packages:
+Effect's bundled INI and YAML parsers include these ISC-licensed components:
 
-- `ini` (copyright Isaac Z. Schlueter and contributors)
-- `yaml` (copyright Eemeli Aro)
+- `ini` (copyright Isaac Z. Schlueter and Contributors)
+- `yaml` (copyright Eemeli Aro <eemeli@gmail.com>)
 
 ## MIT License
 

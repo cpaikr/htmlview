@@ -18,11 +18,6 @@ const licensedBundledPackages = new Set([
   "@effect/platform-node",
   "@effect/platform-node-shared",
   "effect",
-  "fast-check",
-  "ini",
-  "pure-rand",
-  "toml",
-  "yaml",
 ]);
 
 const sharedOptions = {
