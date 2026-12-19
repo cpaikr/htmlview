@@ -13,6 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
+import { decode } from "@toon-format/toon";
 import { marked } from "marked";
 
 const execute = promisify(execFile);
@@ -281,6 +282,12 @@ try {
   assert.equal(version.stdout, `htmlview v${packageMetadata.version}\n`);
   const empty = JSON.parse((await installed(["--json"])).stdout);
   assert.equal(empty.count, 0);
+  const toon = await installed([]);
+  assert.equal(toon.stderr, "");
+  assert.deepEqual(decode(toon.stdout), {
+    ...empty,
+    help: empty.help.map((line) => line.replace(" --json", "")),
+  });
 
   const installedWorkflow = JSON.parse(
     (

@@ -70,8 +70,8 @@ longer accept it. Detached supervisor logs are never a feedback transport.
 Commands produce ordinary JSON-compatible values internally. The output
 encoder is selected only at the stdout boundary:
 
-- TOON is the compact default and initially targets the
-  [TOON v3.3 specification](https://toonformat.dev/reference/spec.html).
+- The default follows the
+  [TOON v4.4 specification](https://github.com/toon-format/spec/blob/v4.4.0/SPEC.md).
 - `--json` emits the same logical value as JSON.
 - Both formats use the same field names, value meanings, operational error
   codes, and exit status.
@@ -80,9 +80,20 @@ encoder is selected only at the stdout boundary:
   remain equivalent.
 - Contract tests decode both representations and compare their logical values.
 
-The encoder is validated against the official TOON v3.3 fixtures. Generated
-hostile values are round-tripped through both formats; paths, errors, comments,
-and other untrusted values are never interpolated into serialized output.
+Upgrade TOON readers before switching from htmlview 0.1.0, or use `--json`.
+A v3 reader can reject nested table headers or misread quoted punctuation.
+For example, uniform element feedback now uses a nested
+`anchor{selector,dom_path,tag,text}` column group. Mixed element and freeform
+events still use a list. Objects with two or more identically shaped object
+values can use keyed tables.
+
+In quoted strings, punctuation such as `:` in a URL or `[0]` in a DOM path
+now appears literally instead of as `\u003a` or `\u005b0\u005d`. Quotes,
+backslashes and control characters remain escaped. Strings starting with
+`#` and numeric strings such as `+1` are quoted. Decode the entire result
+with a v4.4 reader, including any trailing newline. If you saved v3 output,
+read it with its original decoder. A v4 reader treats lines starting with
+`#` after indentation as comments.
 
 ## Output channels and exit codes
 
@@ -135,7 +146,7 @@ count: 0
 sessions: []
 review_count: 0
 reviews: []
-help[1]: "Run `htmlview serve <entry.html>`"
+help[1]: Run `htmlview serve <entry.html>`
 ```
 
 The default non-empty tables contain only decision-relevant fields:
@@ -149,11 +160,7 @@ review_count: 2
 reviews[2]{id,status,session,drafts,unacknowledged}:
   rv_4m2q7k,ready,7sp4k2,1,0
   rv_8n3d1p,stopped,c2m9qa,0,2
-help[4]:
-  - "Run `htmlview feedback <review>` to read pending feedback"
-  - "Run `htmlview review <session>` for human annotation"
-  - "Run `htmlview stop <session>` to stop a session"
-  - "Run `htmlview --fields entry,root` to show session paths"
+help[4]: Run `htmlview feedback <review>` to read pending feedback,Run `htmlview review <session>` for human annotation,Run `htmlview stop <session>` to stop a session,"Run `htmlview --fields entry,root` to show session paths"
 ```
 
 Entry and root paths belong behind `--fields`; they are not part of the default
@@ -183,7 +190,7 @@ session:
 grant:
   root: /workspace
   access: read_all_regular_files_beneath_root
-help[1]: "Run `htmlview review <session>` for human annotation"
+help[1]: Run `htmlview review <session>` for human annotation
 ```
 
 The equivalent JSON is available without changing the operation:
@@ -326,6 +333,11 @@ anchor has a selector, DOM-path fallback, tag, and optional normalized text. A
 `freeform` event omits `anchor`. Geometry and browser form values are never
 agent-output fields.
 
+New drafts require well-formed Unicode in comments and anchor fields.
+TOON cannot represent unpaired UTF-16 surrogates. If an older review
+contains one and `feedback` returns `runtime.internal`, retry with
+`htmlview feedback <review> --json` to recover the original value.
+
 Stable event IDs and non-destructive reads intentionally favor possible
 duplicate delivery over loss. Sent feedback remains available after browser
 closure, listener stop, or supervisor restart until acknowledged or explicitly
@@ -392,7 +404,7 @@ one exists. They use TOON by default or logical JSON with `--json`:
 error:
   code: path.entry_not_found
   message: "Entry file does not exist: ./missing.html"
-help[1]: "Run `htmlview serve --help` to inspect the command"
+help[1]: Run `htmlview serve --help` to review entry and root requirements
 ```
 
 Command grammar is a separate native Effect CLI boundary. Generated text help

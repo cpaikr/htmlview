@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
+import { decode } from "@toon-format/toon";
 import { expect, test } from "@playwright/test";
 import { entryPath, fixtureRoot, listenFixture } from "./fixture.mjs";
 
@@ -341,6 +342,18 @@ test("a waiting CLI consumer can apply, acknowledge, and refresh one browser fee
       ],
     });
     expect(delivered.cursor).toBeGreaterThan(0);
+
+    const repeated = await execute(
+      process.execPath,
+      [cli, "feedback", opened.review.id],
+      { env: environment },
+    );
+    expect(repeated.stderr).toBe("");
+    expect(repeated.stdout).toContain("anchor{selector,dom_path,tag,text}");
+    expect(decode(repeated.stdout)).toEqual({
+      ...delivered,
+      help: delivered.help.map((line) => line.replace(" --json", "")),
+    });
 
     await writeFile(entry, changed);
     await expect(content.locator("#save")).toHaveText("Submit report");

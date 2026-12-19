@@ -12,6 +12,13 @@ The TOON/JSON domain-result model, minimal schemas, definitive state,
 idempotent no-ops, and content-first home view remain active. “Unstructured
 human output” below refers to domain results, not native CLI meta/usage text.
 
+The stdout encoder now targets TOON v4.4. Section 7.1 requires literal
+punctuation in quoted strings. The v4 decoder preserves quoted `[]:` and
+other hostile sequences, so we retired the extra Unicode escapes used with
+the v3.3 reader. We accept the reader upgrade for nested tables and keep
+`--json` available for callers that cannot migrate yet. See the
+[CLI contract](../CLI.md#logical-result-model) for compatibility details.
+
 ## Context
 
 The primary caller is an agent using shell execution. It needs compact output

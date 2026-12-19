@@ -1,6 +1,6 @@
 # Implementation plan
 
-- Updated: 2026-07-18
+- Updated: 2026-12-20
 - Release target: `0.1.0`
 - Publication status: published
 
@@ -50,7 +50,9 @@ and visibly refresh one controlled feedback batch without coupling validation
 to the developer's active session.
 
 Documentation now has explicit ownership and current-versus-target status; see
-[`docs/README.md`](docs/README.md). There is no external blocker.
+[`docs/README.md`](docs/README.md). See the
+[TOON migration](#toon-v4-migration-unreleased) for current validation and
+the CI audit blocker.
 The organized surface, contract tests, link/fragment checks, and packaged-link
 closure pass the complete current-platform `pnpm run check` gate.
 
@@ -130,18 +132,31 @@ adversarial, and real-browser checks. Rerun package size, cold-command,
 readiness, and idle-memory measurements after Phase 10 and account for the
 bounded refresh observer before release.
 
-## Later work
+## TOON v4 migration (unreleased)
 
-TOON readability optimization remains deferred. Retain the current hostile
-structural-character hardening until supported decoders prove logical fidelity
-and a size comparison justifies changing it.
+Issue #12 updates the encoder and fixtures to 4.4.0 on `upgrade/toon-v4-12`
+in the sibling worktree `htmlview-toon-v4`, based on `14c4717`. The
+[CLI contract](docs/CLI.md#logical-result-model) covers the reader upgrade.
+The documented feedback example shrank from 503 bytes to 406 (451 with the
+old escape pass on v4). The v4 decoder preserved all 15,000 generated
+hostile samples. Empty home output was identical. The missing-entry error
+now prints a literal colon.
+
+All stages of `pnpm run check` passed locally, resuming at browser-origin
+after installing the pinned Chromium headless shell. This covers 160 encoder
+and 404 decoder fixtures, browser feedback parity and the installed macOS
+CLI. The Node 22 Linux package smoke test and `pnpm audit --prod` passed.
+The full CI audit still fails on 52 pre-existing findings, down from 53 on
+`14c4717`. The only finding removed was
+[the TOON decoder advisory](https://github.com/advisories/GHSA-p95v-992w-h6c3).
 
 ## Next action
 
-Develop the next change with Conventional Commits and let Release Please open
-the next version PR. Before merging that PR, review its SemVer impact and rerun
-the complete release gate. GitHub Actions can publish through the package's npm
-trusted-publisher binding without an npm token or interactive 2FA.
+Before merging #12, review the breaking reader change and resolve the
+remaining CI audit findings separately. Let Release Please open the next
+version PR. Review its SemVer impact and rerun the complete release gate.
+GitHub Actions can publish through the package's npm trusted-publisher
+binding without an npm token or interactive 2FA.
 
 ## Progress log
 

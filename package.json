@@ -71,7 +71,7 @@
     "validate:package:linux": "bash validation/package/run-linux.sh"
   },
   "dependencies": {
-    "@toon-format/toon": "2.3.0",
+    "@toon-format/toon": "4.4.0",
     "mime-types": "3.0.2",
     "parse5": "8.0.1"
   },
@@ -81,7 +81,7 @@
     "@effect/vitest": "4.0.0-beta.98",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.61.1",
-    "@toon-format/spec": "3.3.0",
+    "@toon-format/spec": "4.4.0",
     "@types/mime-types": "3.0.1",
     "@types/node": "22.20.1",
     "effect": "4.0.0-beta.98",
