@@ -1,6 +1,6 @@
 # Implementation plan
 
-- Updated: 2026-07-18
+- Updated: 2026-12-20
 - Release target: `0.1.0`
 - Publication status: published
 
@@ -50,7 +50,9 @@ and visibly refresh one controlled feedback batch without coupling validation
 to the developer's active session.
 
 Documentation now has explicit ownership and current-versus-target status; see
-[`docs/README.md`](docs/README.md). There is no external blocker.
+[`docs/README.md`](docs/README.md). See the
+[TOON migration](#toon-v4-migration-unreleased) for current validation and
+the dependency changes required by CI.
 The organized surface, contract tests, link/fragment checks, and packaged-link
 closure pass the complete current-platform `pnpm run check` gate.
 
@@ -130,18 +132,33 @@ adversarial, and real-browser checks. Rerun package size, cold-command,
 readiness, and idle-memory measurements after Phase 10 and account for the
 bounded refresh observer before release.
 
-## Later work
+## TOON v4 migration (unreleased)
 
-TOON readability optimization remains deferred. Retain the current hostile
-structural-character hardening until supported decoders prove logical fidelity
-and a size comparison justifies changing it.
+Issue #12 updates the encoder and fixtures to 4.4.0 on `upgrade/toon-v4-12`
+in the sibling worktree `htmlview-toon-v4`, based on `14c4717`. The
+[CLI contract](docs/CLI.md#logical-result-model) covers the reader upgrade.
+The documented feedback example shrank from 503 bytes to 406 (451 with the
+old escape pass on v4). The v4 decoder preserved all 15,000 generated
+hostile samples. Empty home output was identical. The missing-entry error
+now prints a literal colon.
+
+The migration passed 160 encoder and 404 decoder fixtures, browser feedback
+parity and installed-package checks on macOS and Node 22 Linux. The upgrade
+removed [the TOON decoder advisory](https://github.com/advisories/GHSA-p95v-992w-h6c3).
+
+The required audit also exposed 52 existing findings. A separate commit
+updates the lint and test tools, locks patched transitive dependencies and
+pins the Effect packages to beta.107. This keeps the `effect/unstable/cli`
+and Vitest 4 interfaces. Effect now embeds the configuration parsers, so
+the build checks three bundled packages and the notices retain the parser
+credits. The CLI enables only the four original built-ins to stay
+non-interactive. The frozen install, full audit, CLI tests and external
+Browser Use validation passed.
 
 ## Next action
 
-Develop the next change with Conventional Commits and let Release Please open
-the next version PR. Before merging that PR, review its SemVer impact and rerun
-the complete release gate. GitHub Actions can publish through the package's npm
-trusted-publisher binding without an npm token or interactive 2FA.
+Review the breaking TOON reader change in the next Release Please PR.
+Verify the proposed version and rerun the full release gate before release.
 
 ## Progress log
 

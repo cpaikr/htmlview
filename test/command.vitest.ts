@@ -40,6 +40,7 @@ describe("native Effect CLI contract", () => {
       assert.equal(result.exitCode, 0);
       assert.equal(result.stderr, "");
       assert.match(result.stdout, /USAGE/);
+      assert.doesNotMatch(result.stdout, /--wizard/);
       assert.match(result.stdout, /\n {2}serve\s+/);
       assert.match(result.stdout, /\n {2}review\s+/);
       assert.match(result.stdout, /\n {2}feedback\s+/);
@@ -71,6 +72,7 @@ describe("native Effect CLI contract", () => {
       ["serve"],
       ["serve", "report.html", "--host", "0.0.0.0"],
       ["launch"],
+      ["--wizard"],
       ["--fields", "entry", "--fields", "root"],
       ["serve", "report.html", "--fields", "entry"],
       ["stop"],

@@ -27,11 +27,15 @@ Use pnpm 11, pinned through `packageManager`, for dependency installation,
 locking, repository scripts, and packing. ADR 0010 supersedes the publication
 boundary with the npm CLI required for trusted publishing. Keep npm installation in
 package smoke tests as a consumer-compatibility check rather than a repository
-tooling dependency. Use `@toon-format/toon` 2.3.0 at the stdout boundary. Pin
-`@toon-format/spec` 3.3.0 as a development dependency and run every official
-encoder and decoder fixture, rather than assuming the implementation package's
-release number proves specification conformance. Keep Playwright and other
-browser controllers development-only or externally installed.
+tooling dependency. Keep Playwright and other browser controllers
+development-only or externally installed.
+
+For [ADR 0003](0003-adopt-an-axi-output-contract.md), the v4.4 migration
+replaces the original encoder 2.3.0 and fixture set 3.3.0 with
+`@toon-format/toon` 4.4.0 at runtime and `@toon-format/spec` 4.4.0 in
+development. Run all official encoder and decoder fixtures. Exercise default
+cases through the CLI serialization boundary so post-processing cannot
+silently diverge from the specification.
 
 Use TypeScript checking, ESLint, and Prettier. `pnpm run check` is the single
 local validation entry point. ADR 0007 supersedes the TypeScript test-runner

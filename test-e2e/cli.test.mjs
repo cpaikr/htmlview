@@ -64,7 +64,7 @@ async function toonCli(args, cwd) {
   assert.equal(result.signal, null);
   assert.equal(result.stderr, "");
   assert.equal(result.stdout.endsWith("\n"), true);
-  return { ...result, value: decode(result.stdout.trimEnd()) };
+  return { ...result, value: decode(result.stdout) };
 }
 
 function supervisorHealth() {

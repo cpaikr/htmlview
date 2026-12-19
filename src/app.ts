@@ -5,6 +5,7 @@ import { format as formatConsole } from "node:util";
 import { Console, Effect, Option } from "effect";
 import {
   Argument,
+  CliConfig,
   CliError,
   Command,
   Flag,
@@ -617,6 +618,16 @@ export function runApp(
           ),
         );
         return 1;
+      }),
+    ),
+    Effect.provide(
+      CliConfig.layer({
+        builtIns: [
+          GlobalFlag.Help,
+          GlobalFlag.Version,
+          GlobalFlag.Completions,
+          GlobalFlag.LogLevel,
+        ],
       }),
     ),
     Effect.provideService(Console.Console, appConsole(context)),

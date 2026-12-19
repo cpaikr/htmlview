@@ -1022,6 +1022,27 @@ describe("review origins", () => {
           413,
         );
 
+        for (const invalid of [
+          { kind: "freeform", revision, comment: "\ud800" },
+          {
+            kind: "element",
+            revision,
+            comment: "Save",
+            anchor: {
+              selector: "#save",
+              dom_path: "button[0]",
+              tag: "button",
+              text: "\udc00",
+            },
+          },
+        ]) {
+          const response = await send(shell, "POST", "/.htmlview/api/drafts", {
+            headers: mutationHeaders,
+            body: JSON.stringify(invalid),
+          });
+          assert.equal(response.status, 400);
+        }
+
         const first = await send(shell, "POST", "/.htmlview/api/drafts", {
           headers: mutationHeaders,
           body: validDraft,

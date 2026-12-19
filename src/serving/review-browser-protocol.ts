@@ -22,21 +22,27 @@ export const ActivateProbeRequestSchema = Schema.Struct({
 });
 export type ActivateProbeRequest = typeof ActivateProbeRequestSchema.Type;
 
+// TOON cannot represent unpaired surrogates. Reject them on input without
+// making existing persisted feedback unreadable through --json.
+const wellFormed = Schema.makeFilter<string>((value) => value.isWellFormed(), {
+  expected: "well-formed Unicode",
+});
+
 export const QueueDraftRequestSchema = Schema.Union([
   Schema.Struct({
     kind: Schema.Literal("element"),
-    comment: AnnotationCommentSchema,
+    comment: AnnotationCommentSchema.check(wellFormed),
     revision: AnnotationRevisionSchema,
     anchor: Schema.Struct({
-      selector: AnnotationSelectorSchema,
-      dom_path: AnnotationDomPathSchema,
-      tag: AnnotationTagSchema,
-      text: Schema.optionalKey(AnnotationTextSchema),
+      selector: AnnotationSelectorSchema.check(wellFormed),
+      dom_path: AnnotationDomPathSchema.check(wellFormed),
+      tag: AnnotationTagSchema.check(wellFormed),
+      text: Schema.optionalKey(AnnotationTextSchema.check(wellFormed)),
     }),
   }),
   Schema.Struct({
     kind: Schema.Literal("freeform"),
-    comment: AnnotationCommentSchema,
+    comment: AnnotationCommentSchema.check(wellFormed),
     revision: AnnotationRevisionSchema,
   }),
 ]);
