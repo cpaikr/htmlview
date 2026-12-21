@@ -12,7 +12,7 @@ install, launch, or automate a browser.
 
 ## Install
 
-Use [GitHub Releases](https://github.com/cpaikr/htmlview/releases) on macOS 13+
+Use [GitHub Releases](https://github.com/cpaikr/htmlview/releases) on macOS 13.5+
 or Linux with glibc 2.28+ (x64 or arm64). You need a POSIX shell, curl, tar,
 gzip, awk, standard Unix utilities and sha256sum or shasum. The archive includes
 Node.js. Supply your own browser.

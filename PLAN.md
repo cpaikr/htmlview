@@ -49,3 +49,8 @@ The local candidate passed external Browser Use, Node 22 Linux, audit and
 the four standalone lifecycle checks (macOS arm64 and Rosetta x64, Linux
 arm64 and amd64 in Docker). CI retains tagged builds as `standalone`.
 Verify the tagged bytes separately and record consumer evidence in release notes.
+
+[PR #17](https://github.com/cpaikr/htmlview/pull/17) passed local
+`pnpm run check`. Independent review led to cleanup and activation fixes.
+The initial [CodeRabbit request](https://github.com/cpaikr/htmlview/pull/17#issuecomment-7912897780)
+hit the included review limit. Confirm material coverage before merging.

@@ -9,7 +9,9 @@ PR. The changelog ends at v0.1.0. Use GitHub release notes thereafter.
    `pnpm run validate:package:linux` (Docker) and `git diff --check`.
    Exercise `bash scripts/standalone.sh ../assets` with a fresh destination.
    When changing Node, refresh scripts/targets from the matching official
-   SHASUMS256.txt and check the runtime support floors.
+   SHASUMS256.txt. Inspect both macOS binaries with `otool -l` for the
+   minimum deployment target and both Linux binaries for required glibc
+   symbol versions. Update README prerequisites accordingly.
 2. After exact main SHA CI succeeds, tag that SHA with v plus the package
    version and push only that new tag. Check tag CI and its head SHA.
    Download with `gh run download RUN_ID -n standalone -D ../tagged`.
