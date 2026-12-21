@@ -370,6 +370,9 @@ but preserves durable review records. `stop --all` closes every live listener,
 then the private control socket; it does not discard annotation data. A later
 feedback/delete operation may start a supervisor to load retained state. A
 refused stale socket is reclaimed only under the lifetime ownership lock.
+The lock deadline bounds contention. Once a client creates the lock directory,
+it finishes publishing ownership before reporting success or cleaning up a
+failed claim. A slow filesystem must not make the client wait on its own lock.
 
 ## Release invariants
 

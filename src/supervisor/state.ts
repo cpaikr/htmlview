@@ -20,7 +20,7 @@ import {
 } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
-import { Clock, Data, Effect, Schedule, type Scope } from "effect";
+import { Clock, Data, Effect, type Scope } from "effect";
 import { logDiagnostic } from "../diagnostics.js";
 import { RuntimeStateError } from "../errors.js";
 
@@ -450,6 +450,7 @@ function removeLockAfterFailedClaim(paths: StatePaths): Effect.Effect<void> {
 
 function claimSupervisorLock(
   paths: StatePaths,
+  deadline: number,
 ): Effect.Effect<
   SupervisorLock,
   RuntimeStateError | LockContention,
@@ -470,8 +471,12 @@ function claimSupervisorLock(
       );
       if (!created) {
         const stale = yield* staleLockSnapshot(paths);
-        if (stale !== undefined && (yield* reclaimStaleLock(paths, stale)))
-          return yield* claimSupervisorLock(paths);
+        if (
+          stale !== undefined &&
+          (yield* Clock.currentTimeMillis) < deadline &&
+          (yield* reclaimStaleLock(paths, stale))
+        )
+          return yield* claimSupervisorLock(paths, deadline);
         return yield* new LockContention();
       }
 
@@ -524,18 +529,24 @@ export function acquireSupervisorLock(
         reason: "ownership_timeout",
       },
     );
-  const acquire = claimSupervisorLock(paths).pipe(
-    Effect.retry({
-      schedule: Schedule.spaced(lockObservationMilliseconds),
-      while: (error) => error instanceof LockContention,
-    }),
-    Effect.timeoutOrElse({
-      duration: timeoutMilliseconds,
-      orElse: () => Effect.fail(timeoutFailure()),
-    }),
-    Effect.catchTag("LockContention", () => Effect.fail(timeoutFailure())),
-  );
-  return acquire;
+  // Bound contention only. Racing a successful, uninterruptible claim against
+  // a timer can leave the caller waiting on its own lock until scope close.
+  return Effect.gen(function* () {
+    const deadline = (yield* Clock.currentTimeMillis) + timeoutMilliseconds;
+    while (true) {
+      const attempt = yield* Effect.result(
+        claimSupervisorLock(paths, deadline),
+      );
+      if (attempt._tag === "Success") return attempt.success;
+      if (!(attempt.failure instanceof LockContention))
+        return yield* attempt.failure;
+      const remaining = deadline - (yield* Clock.currentTimeMillis);
+      if (remaining <= 0) return yield* timeoutFailure();
+      yield* Effect.sleep(Math.min(remaining, lockObservationMilliseconds));
+      if ((yield* Clock.currentTimeMillis) >= deadline)
+        return yield* timeoutFailure();
+    }
+  });
 }
 
 export function transferSupervisorLock(
