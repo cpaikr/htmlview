@@ -13,17 +13,8 @@ does not identify a command. The live CLI is the source of truth for the
 installed version.
 
 Use an installed `htmlview` executable. If it is unavailable, report the
-prerequisite. For a source-checkout candidate, run this from its repository
-root:
-
-```sh
-candidate_dir="$(mktemp -d)"
-tarball="$(node scripts/pack-release.mjs "$candidate_dir")"
-npm install --global "$tarball"
-```
-
-For a registry installation, suggest `npm install --global
-@sjunepark/htmlview`. Use default TOON for direct agent
+prerequisite and point to the [GitHub Releases installer](https://github.com/cpaikr/htmlview#install).
+Use default TOON for direct agent
 reading and `--json` when shell code must extract fields. Treat stdout as the
 single domain result and stderr as diagnostics. Continue only after the
 executable responds and the relevant help has been inspected.

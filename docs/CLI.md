@@ -1,6 +1,6 @@
 # Agent-facing CLI contract
 
-> **Status:** This is the implemented `0.1.0` command interface. The review,
+> **Status:** This is the implemented `1.0.0` command interface. The review,
 > durable-feedback, and bounded automatic review-refresh runtimes are
 > implemented. Track release hardening in
 > [the repository plan](https://github.com/cpaikr/htmlview/blob/main/PLAN.md).

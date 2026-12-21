@@ -5,8 +5,7 @@
 The raw-serving core, per-user supervisor, Effect execution model, Effect CLI,
 foreground/private diagnostic sinks, review lifecycle, trusted browser review
 surface, authenticated probe-readiness boundary, and bounded automatic review
-refresh are implemented. Packaging and the final release matrix pass; Release
-Please and npm trusted publishing own production promotion. The repository
+refresh are implemented. The release build combines the private application package, locked production dependencies and a checksum-pinned Node runtime. The installer switches one symlink after verifying the archive and CLI version. The repository
 [implementation plan](https://github.com/cpaikr/htmlview/blob/main/PLAN.md)
 owns current release status.
 

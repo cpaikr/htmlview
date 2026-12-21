@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
+    tags: ["v*"]
     branches: [main]
   workflow_dispatch:
 
@@ -47,3 +48,20 @@ jobs:
 
       - name: Validate the installed package on Node.js 22 Linux
         run: pnpm run validate:package:linux
+
+      - name: Build and test standalone archives
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [ "$GITHUB_REF_TYPE" = tag ]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          bash scripts/standalone.sh "$RUNNER_TEMP/assets"
+          (cd "$RUNNER_TEMP/assets" && sha256sum -c SHA256SUMS)
+          bash validation/package/standalone.sh "$RUNNER_TEMP/assets" "$version"
+
+      - name: Retain tagged candidates for cross-platform certification
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: standalone
+          path: ${{ runner.temp }}/assets
+          if-no-files-found: error
+          compression-level: 0

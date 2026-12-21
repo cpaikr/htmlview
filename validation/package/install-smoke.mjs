@@ -31,12 +31,6 @@ const source = path.join(temporary, "source");
 const binary = path.join(prefix, "bin", "htmlview");
 const controlSocket = path.join(state, "control.sock");
 const supervisorLock = path.join(state, "supervisor.lock");
-const installedPackage = path.join(
-  prefix,
-  "lib",
-  "node_modules",
-  ...packageMetadata.name.split("/"),
-);
 const environment = {
   ...process.env,
   HTMLVIEW_STATE_DIR: state,
@@ -47,14 +41,6 @@ delete environment.FORCE_COLOR;
 
 async function packageManager(args, cwd = repository) {
   return execute("pnpm", args, {
-    cwd,
-    env: environment,
-    maxBuffer: 10 * 1024 * 1024,
-  });
-}
-
-async function consumerNpm(args, cwd = repository) {
-  return execute("npm", args, {
     cwd,
     env: environment,
     maxBuffer: 10 * 1024 * 1024,
@@ -276,7 +262,7 @@ try {
     await readFile(tarball),
   );
 
-  await consumerNpm(["install", "--global", tarball, "--prefix", prefix]);
+  await execute(process.execPath, ["scripts/runtime.mjs", tarball, prefix]);
   const version = await installed(["--version"]);
   assert.equal(version.stderr, "");
   assert.equal(version.stdout, `htmlview v${packageMetadata.version}\n`);
@@ -311,23 +297,8 @@ try {
   });
   await waitForSupervisorExit();
 
-  await consumerNpm(["install", "--global", tarball, "--prefix", prefix]);
-  assert.equal(
-    (await installed(["--version"])).stdout,
-    `htmlview v${packageMetadata.version}\n`,
-  );
-
-  await consumerNpm([
-    "uninstall",
-    "--global",
-    packageMetadata.name,
-    "--prefix",
-    prefix,
-  ]);
-  await assert.rejects(access(binary));
-  await assert.rejects(access(installedPackage));
   process.stdout.write(
-    `${JSON.stringify({ platform: process.platform, version: packageMetadata.version, reproducible: "passed", install: "passed", review: "passed", observer: "passed", feedback_read: "passed", cleanup: "passed", reinstall: "passed", uninstall: "passed" })}\n`,
+    `${JSON.stringify({ platform: process.platform, version: packageMetadata.version, reproducible: "passed", install: "passed", review: "passed", observer: "passed", feedback_read: "passed", cleanup: "passed" })}\n`,
   );
 } finally {
   await installed(["stop", "--all", "--json"]).catch(() => undefined);

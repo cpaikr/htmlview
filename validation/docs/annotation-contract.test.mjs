@@ -17,12 +17,11 @@ test("public docs make annotation a required 0.1.0 feature", async () => {
   assert.match(product, /separate instrumented surface/);
   assert.match(product, /element-targeted and freeform comments/);
   assert.match(product, /accepted `0\.1\.0` target/);
-  assert.match(readme, /trusted review surface\s+are implemented/);
+  assert.match(readme, /trusted review surface and raw server are implemented/);
   assert.match(
     readme,
     /Ready reviews now refresh automatically after confirmed entry\s+or bounded linked-resource changes/s,
   );
-  assert.match(readme, /implemented `0\.1\.0` contract is release-ready/);
   assert.doesNotMatch(readme, /runtime is not implemented/);
   assert.doesNotMatch(readme, /Human annotations are a possible later layer/);
   assert.match(
@@ -33,10 +32,7 @@ test("public docs make annotation a required 0.1.0 feature", async () => {
     install,
     /including[\s>]+bounded entry and linked-resource refresh/,
   );
-  assert.match(install, /complete[\s>]*release[\s>]*validation matrix passes/);
   assert.match(install, /^## Review an installed page$/m);
-  assert.match(install, /node scripts\/pack-release\.mjs "\$candidate_dir"/);
-  assert.match(install, /npm install --global "\$tarball"/);
   assert.match(install, /htmlview review "\$session" --json/);
   assert.match(install, /htmlview feedback --wait --json "\$review_id"/);
   assert.match(install, /external browser/);
