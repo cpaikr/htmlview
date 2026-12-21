@@ -1,6 +1,6 @@
 # Implementation plan
 
-- Updated: 2026-12-20
+- Updated: 2026-12-21
 - Release target: `0.1.0`
 - Publication status: published
 
@@ -157,8 +157,10 @@ Browser Use validation passed.
 
 ## Next action
 
-Review the breaking TOON reader change in the next Release Please PR.
-Verify the proposed version and rerun the full release gate before release.
+Release PR #14 proposes 1.0.0 for the breaking TOON reader change. The CLI
+and supervisor now bundle the package version so Release Please can update
+both without editing source. Verify the refreshed candidate with the full
+release gate, including the example workflow that timed out on main.
 
 ## Progress log
 
