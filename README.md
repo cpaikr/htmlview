@@ -20,7 +20,7 @@ Skill now ships with the CLI package. The complete release matrix passes;
 the implemented `0.1.0` contract is release-ready.
 
 The public docs describe the implemented `0.1.0` contract. See the repository
-[`PLAN.md`](https://github.com/sjunepark/htmlview/blob/main/PLAN.md) for
+[`PLAN.md`](https://github.com/cpaikr/htmlview/blob/main/PLAN.md) for
 implementation truth.
 
 ## Try the implemented workflows
@@ -40,7 +40,7 @@ Each command returns after the detached supervisor confirms its URL is ready.
 raw-session IDs; the other commands print byte-faithful raw URLs.
 Use `pnpm example:list` and `pnpm example:stop` to inspect or stop this
 checkout's example sessions. The committed
-[examples](https://github.com/sjunepark/htmlview/tree/main/examples) are also
+[examples](https://github.com/cpaikr/htmlview/tree/main/examples) are also
 black-box E2E fixtures.
 
 ## Product boundary

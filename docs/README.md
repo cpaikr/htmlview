@@ -28,11 +28,11 @@ live surface receives a fresh `.localhost` authority.
 
 The npm package excludes work plans. In the repository, use:
 
-- [the implementation plan](https://github.com/sjunepark/htmlview/blob/main/PLAN.md)
+- [the implementation plan](https://github.com/cpaikr/htmlview/blob/main/PLAN.md)
   for current milestones, validation, blockers, and the next action;
-- [the Effect v4 plan](https://github.com/sjunepark/htmlview/blob/main/docs/plans/effect-v4-adoption.md)
+- [the Effect v4 plan](https://github.com/cpaikr/htmlview/blob/main/docs/plans/effect-v4-adoption.md)
   for the completed execution-model, native CLI, and logging migration; and
-- [the annotation MVP plan](https://github.com/sjunepark/htmlview/blob/main/docs/plans/annotation-mvp.md)
+- [the annotation MVP plan](https://github.com/cpaikr/htmlview/blob/main/docs/plans/annotation-mvp.md)
   for implementation sequencing and completion gates.
 
 Release maintainers should follow [release operations](RELEASING.md); Release

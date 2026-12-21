@@ -7,7 +7,7 @@ foreground/private diagnostic sinks, review lifecycle, trusted browser review
 surface, authenticated probe-readiness boundary, and bounded automatic review
 refresh are implemented. Packaging and the final release matrix pass; Release
 Please and npm trusted publishing own production promotion. The repository
-[implementation plan](https://github.com/sjunepark/htmlview/blob/main/PLAN.md)
+[implementation plan](https://github.com/cpaikr/htmlview/blob/main/PLAN.md)
 owns current release status.
 
 `htmlview` converts a local HTML entry and an explicitly granted directory into

@@ -21,7 +21,7 @@ test("Release Please owns one root npm package", async () => {
   assert.equal(packageJson.name, "@sjunepark/htmlview");
   assert.equal(
     packageJson.repository.url,
-    "git+https://github.com/sjunepark/htmlview.git",
+    "git+https://github.com/cpaikr/htmlview.git",
   );
   assert.deepEqual(Object.keys(config.packages), ["."]);
   assert.deepEqual(config.packages["."], {
@@ -78,7 +78,7 @@ test("release operations preserve the external browser gate and bootstrap bounda
 
   assert.match(releasing, /pnpm run validate:browser-use/);
   assert.match(releasing, /@sjunepark\/htmlview@0\.1\.0/);
-  assert.match(releasing, /organization or user: `sjunepark`/);
+  assert.match(releasing, /organization or user: `cpaikr`/);
   assert.match(releasing, /workflow filename: `release-please\.yml`/);
   assert.match(releasing, /allowed action: `npm publish`/);
   assert.match(

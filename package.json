@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sjunepark/htmlview.git"
+    "url": "git+https://github.com/cpaikr/htmlview.git"
   },
-  "homepage": "https://github.com/sjunepark/htmlview#readme",
+  "homepage": "https://github.com/cpaikr/htmlview#readme",
   "bugs": {
-    "url": "https://github.com/sjunepark/htmlview/issues"
+    "url": "https://github.com/cpaikr/htmlview/issues"
   },
   "type": "module",
   "bin": {

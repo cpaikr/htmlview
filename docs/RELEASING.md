@@ -36,6 +36,13 @@ Linux package checks. The external Browser Use gate remains a maintainer-run
 release check because browser installation and control stay outside this
 repository.
 
+## Trusted publisher after the GitHub transfer
+
+Keep the npm package name `@sjunepark/htmlview`. Before merging a release PR,
+verify that npm trusts the current GitHub repository using the settings in
+step 3 below. Replace the old `sjunepark/htmlview` binding. The transfer does
+not require another manual bootstrap.
+
 ## `0.1.0` registry bootstrap
 
 npm requires a package to exist before it can be assigned a trusted publisher.
@@ -63,7 +70,7 @@ registry bootstrap:
 3. In npm package settings, add the GitHub Actions trusted publisher with these
    exact values:
 
-   - organization or user: `sjunepark`
+   - organization or user: `cpaikr`
    - repository: `htmlview`
    - workflow filename: `release-please.yml`
    - environment: `npm`
