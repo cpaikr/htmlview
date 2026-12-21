@@ -160,7 +160,9 @@ Browser Use validation passed.
 Release PR #14 proposes 1.0.0 for the breaking TOON reader change. The CLI
 and supervisor now bundle the package version so Release Please can update
 both without editing source. A slow ownership write reproduced a supervisor
-timeout. The fix passed all 70 focused lock and lifecycle tests.
+timeout. The fix passed all 70 focused lock and lifecycle tests. PR #16 also
+uses monotonic time for ownership deadlines. Regression tests preserve the
+100 ms contention budget when wall time jumps one second in either direction.
 
 The GitHub repository moved to `cpaikr/htmlview`. Keep the existing npm name
 and verify the [trusted publisher](docs/RELEASING.md) before merging #14.

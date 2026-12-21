@@ -450,7 +450,7 @@ function removeLockAfterFailedClaim(paths: StatePaths): Effect.Effect<void> {
 
 function claimSupervisorLock(
   paths: StatePaths,
-  deadline: number,
+  deadline: bigint,
 ): Effect.Effect<
   SupervisorLock,
   RuntimeStateError | LockContention,
@@ -473,7 +473,7 @@ function claimSupervisorLock(
         const stale = yield* staleLockSnapshot(paths);
         if (
           stale !== undefined &&
-          (yield* Clock.currentTimeMillis) < deadline &&
+          (yield* Clock.monotonicTimeNanos) < deadline &&
           (yield* reclaimStaleLock(paths, stale))
         )
           return yield* claimSupervisorLock(paths, deadline);
@@ -532,7 +532,9 @@ export function acquireSupervisorLock(
   // Bound contention only. Racing a successful, uninterruptible claim against
   // a timer can leave the caller waiting on its own lock until scope close.
   return Effect.gen(function* () {
-    const deadline = (yield* Clock.currentTimeMillis) + timeoutMilliseconds;
+    const deadline =
+      (yield* Clock.monotonicTimeNanos) +
+      BigInt(timeoutMilliseconds) * 1_000_000n;
     while (true) {
       const attempt = yield* Effect.result(
         claimSupervisorLock(paths, deadline),
@@ -540,10 +542,12 @@ export function acquireSupervisorLock(
       if (attempt._tag === "Success") return attempt.success;
       if (!(attempt.failure instanceof LockContention))
         return yield* attempt.failure;
-      const remaining = deadline - (yield* Clock.currentTimeMillis);
-      if (remaining <= 0) return yield* timeoutFailure();
-      yield* Effect.sleep(Math.min(remaining, lockObservationMilliseconds));
-      if ((yield* Clock.currentTimeMillis) >= deadline)
+      const remaining = deadline - (yield* Clock.monotonicTimeNanos);
+      if (remaining <= 0n) return yield* timeoutFailure();
+      yield* Effect.sleep(
+        Math.min(Number(remaining) / 1_000_000, lockObservationMilliseconds),
+      );
+      if ((yield* Clock.monotonicTimeNanos) >= deadline)
         return yield* timeoutFailure();
     }
   });

@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { expect, it } from "@effect/vitest";
-import { Effect, Exit, Fiber, Scope } from "effect";
+import { Clock, Duration, Effect, Exit, Fiber, Scope } from "effect";
 import { TestClock } from "effect/testing";
 import {
   acquireSupervisorLock,
@@ -70,6 +70,42 @@ it.effect("uses the test clock for ownership timeout policy", () =>
     }),
   ),
 );
+
+for (const correction of [-1_000, 1_000]) {
+  it.effect(
+    `keeps the contention budget across a ${correction} ms wall-clock correction`,
+    () =>
+      withTemporaryState((paths) =>
+        Effect.gen(function* () {
+          yield* ensurePrivateStateDirectory(paths);
+          yield* acquireSupervisorLock(paths);
+          const clock = yield* Clock.Clock;
+          let elapsed = 0;
+          const wallTime = () =>
+            elapsed < 50 ? elapsed : elapsed + correction;
+          const monotonic = () => BigInt(elapsed) * 1_000_000n;
+          const failure = yield* Effect.scoped(
+            acquireSupervisorLock(paths, 100),
+          ).pipe(
+            Effect.flip,
+            Effect.provideService(Clock.Clock, {
+              ...clock,
+              currentTimeMillisUnsafe: wallTime,
+              currentTimeMillis: Effect.sync(wallTime),
+              monotonicTimeNanosUnsafe: monotonic,
+              monotonicTimeNanos: Effect.sync(monotonic),
+              sleep: (duration) =>
+                Effect.sync(() => {
+                  elapsed += Duration.toMillis(duration);
+                }),
+            }),
+          );
+          expect(failure.reason).toBe("ownership_timeout");
+          expect(elapsed).toBe(100);
+        }),
+      ),
+  );
+}
 
 it.effect("protects a fresh malformed owner for ten seconds", () =>
   withTemporaryState((paths) =>
