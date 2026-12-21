@@ -1,1 +1,3 @@
-export const htmlviewVersion = "0.1.0";
+import metadata from "../package.json" with { type: "json" };
+
+export const htmlviewVersion = metadata.version;
