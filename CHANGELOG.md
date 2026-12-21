@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0](https://github.com/sjunepark/htmlview/compare/v0.1.0...v1.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cli:** Older TOON readers may reject nested feedback headers or misread quoted punctuation. Upgrade the reader to v4.4 or pass --json.
+
+### Features
+
+* **cli:** emit TOON v4.4 for domain results ([72e0f88](https://github.com/sjunepark/htmlview/commit/72e0f88f85e9644a28e07c8a554e7651eb4d937e)), closes [#12](https://github.com/sjunepark/htmlview/issues/12)
+
+
+### Bug Fixes
+
+* **cli:** bundle the package version for both CLI and supervisor ([2adbdc3](https://github.com/sjunepark/htmlview/commit/2adbdc3721372c0a00b847b9eb0828489bf59628))
+* **cli:** bundle the package version for both CLI and supervisor ([54df1b6](https://github.com/sjunepark/htmlview/commit/54df1b606ee1a93c1d873caa8c14f42ac6992a47))
+* patch audited dependencies and preserve non-interactive CLI behavior ([7dea77e](https://github.com/sjunepark/htmlview/commit/7dea77e7e6fd80453e6fa17942b5451b8a7f4996))
+
 ## 0.1.0 (2026-07-18)
 
 
