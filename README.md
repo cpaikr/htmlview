@@ -19,7 +19,7 @@ Node.js. Supply your own browser.
 
 Before migrating from the old npm CLI, run its `htmlview stop --all`.
 Upgrade TOON readers to 4.4 or use `--json` for the new feedback format.
-Once v1.0.0 appears in Releases, download its installer. It detects the platform
+Download the v1.0.0 installer. It detects the platform
 and verifies the archive against the release SHA-256 manifest before activation.
 
 ```sh
