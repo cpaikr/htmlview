@@ -10,6 +10,9 @@ archive=htmlview-v$version-$target.tar.gz
 base=https://github.com/cpaikr/htmlview/releases/download/v$version
 prefix=${HTMLVIEW_PREFIX:-"$HOME/.local"}
 case "$prefix" in /*) ;; *) echo "Use an absolute prefix" >&2; exit 1;; esac
+# Managed links are matched by text, so give equivalent prefixes one spelling.
+mkdir -p "$prefix"
+prefix=$(cd "$prefix" && pwd)
 lib=$prefix/lib/htmlview
 bin=$prefix/bin/htmlview
 mkdir -p "$lib" "$prefix/bin"

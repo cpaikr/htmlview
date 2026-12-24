@@ -18,7 +18,8 @@ test -f "$root/app/skills/htmlview/SKILL.md"
 mkdir "$tmp/fixture"
 echo '<p>test</p>' >"$tmp/fixture/report.html"
 "$root/node" "$(dirname "$0")/installed-workflow.mjs" "$exe" "$tmp/fixture"
-sh "$installer"
+# An equivalent spelling of the prefix must still match the managed link.
+HTMLVIEW_PREFIX=$HOME//.local/ sh "$installer"
 before=$(readlink "$exe")
 mkdir "$tmp/bad"
 for file in "$HTMLVIEW_ASSETS"/*.tar.gz; do

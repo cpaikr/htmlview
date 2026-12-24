@@ -110,7 +110,7 @@ Stop sessions and the supervisor, then uninstall the package:
 
 ```sh
 htmlview stop --all
-prefix=${HTMLVIEW_PREFIX:-$HOME/.local}
+prefix=$(cd "${HTMLVIEW_PREFIX:-$HOME/.local}" && pwd)
 case "$(readlink "$prefix/bin/htmlview")" in
   "$prefix"/lib/htmlview/release.*/htmlview) unlink "$prefix/bin/htmlview" ;;
   *) echo "Check the original installation prefix" >&2 ;;
