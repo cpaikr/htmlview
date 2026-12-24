@@ -5,9 +5,8 @@
 The raw-serving core, per-user supervisor, Effect execution model, Effect CLI,
 foreground/private diagnostic sinks, review lifecycle, trusted browser review
 surface, authenticated probe-readiness boundary, and bounded automatic review
-refresh are implemented. Packaging and the final release matrix pass; Release
-Please and npm trusted publishing own production promotion. The repository
-[implementation plan](https://github.com/sjunepark/htmlview/blob/main/PLAN.md)
+refresh are implemented. The release build combines the private application package, locked production dependencies and a checksum-pinned Node runtime. The installer switches one symlink after verifying the archive and CLI version. The repository
+[implementation plan](https://github.com/cpaikr/htmlview/blob/main/PLAN.md)
 owns current release status.
 
 `htmlview` converts a local HTML entry and an explicitly granted directory into
@@ -370,6 +369,11 @@ but preserves durable review records. `stop --all` closes every live listener,
 then the private control socket; it does not discard annotation data. A later
 feedback/delete operation may start a supervisor to load retained state. A
 refused stale socket is reclaimed only under the lifetime ownership lock.
+Lock contention and ownership retries use monotonic deadlines. The malformed
+owner grace period uses wall time to compare filesystem timestamps.
+Once a client creates the lock directory,
+it finishes publishing ownership before reporting success or cleaning up a
+failed claim. A slow filesystem must not make the client wait on its own lock.
 
 ## Release invariants
 

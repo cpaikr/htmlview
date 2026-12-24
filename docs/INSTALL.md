@@ -1,49 +1,22 @@
 # Install, upgrade, and remove
 
-> **Status:** These instructions describe the accepted `0.1.0` interface.
-> Annotation commands and the review runtime are implemented, including
-> bounded entry and linked-resource refresh, and the complete release
-> validation matrix passes. See the repository plan for current publication
-> status.
+Follow the [README](../README.md#install). Set `HTMLVIEW_PREFIX` to an absolute
+user-owned directory before running the installer to change the default
+`$HOME/.local`. Put its bin directory first on PATH. If an older installation
+occupies that destination, choose another prefix. Run `command -v htmlview`
+and check the full path from your normal terminal if the launcher cannot see it.
 
-`htmlview` is distributed as an npm package containing compiled JavaScript. It
-supports macOS and glibc-based Linux environments supported by Node.js 22,
-on arm64 or x64, with Node.js 22.13 or newer.
-
-The package identity is `@sjunepark/htmlview`; the installed executable remains
-`htmlview`.
-
-## Install
-
-Install the command for the current user with the npm prefix your environment
-already uses:
-
-```sh
-npm install --global @sjunepark/htmlview
-htmlview --version
-```
-
-`--version` is native Effect CLI text output. Use `htmlview --help` for generated
-command help and `htmlview --completions <bash|zsh|fish|sh>` when installing
-shell completions. `--json` applies to domain commands, not these meta options.
-
-For one-shot use without a persistent global install:
-
-```sh
-npx --yes @sjunepark/htmlview serve ./report.html
-```
-
-The npm package does not include a browser. Supply a browser controller
-separately when the returned URL needs interactive inspection.
+Annotation commands and the review runtime are implemented, including
+bounded entry and linked-resource refresh.
 
 ## Install the Agent Skill
 
-The npm package includes the portable, manually invoked `htmlview` Agent Skill
+The archive includes the portable, manually invoked `htmlview` Agent Skill
 but does not edit any agent configuration. After a global CLI installation,
 inspect and install the version-matched skill with the Agent Skills installer:
 
 ```sh
-skill_source="$(npm root --global)/@sjunepark/htmlview/skills"
+skill_source="$(dirname "$(readlink "$(command -v htmlview)")")/app/skills"
 npx skills add "$skill_source" --list
 ```
 
@@ -68,15 +41,7 @@ same rule for other clients.
 
 ## Review an installed page
 
-When validating a source checkout instead of the registry release, create and
-install a candidate tarball first:
-
-```sh
-candidate_dir="$(mktemp -d)"
-tarball="$(node scripts/pack-release.mjs "$candidate_dir")"
-npm install --global "$tarball"
-htmlview --version
-```
+This shell example uses Node on PATH for JSON extraction only.
 
 Create the raw session first, then attach its separate review surface:
 
@@ -103,12 +68,12 @@ for the complete cursor loop and cleanup commands.
 
 ## Upgrade
 
-Stop live sessions before replacing the package so the detached supervisor and
+Download the desired installer as in the README. Stop live sessions before replacing the package so the detached supervisor and
 CLI use the same release:
 
 ```sh
 htmlview stop --all
-npm install --global @sjunepark/htmlview@latest
+sh htmlview-install.sh
 htmlview --version
 ```
 
@@ -116,14 +81,14 @@ After an upgrade, recompute the skill source and refresh only the scope that was
 installed originally. Run the project command from the intended project root:
 
 ```sh
-skill_source="$(npm root --global)/@sjunepark/htmlview/skills"
+skill_source="$(dirname "$(readlink "$(command -v htmlview)")")/app/skills"
 npx skills add "$skill_source" --skill htmlview --copy
 ```
 
 For an existing user-scoped installation, refresh with the global flag instead:
 
 ```sh
-skill_source="$(npm root --global)/@sjunepark/htmlview/skills"
+skill_source="$(dirname "$(readlink "$(command -v htmlview)")")/app/skills"
 npx skills add "$skill_source" --skill htmlview --copy --global
 ```
 
@@ -145,8 +110,14 @@ Stop sessions and the supervisor, then uninstall the package:
 
 ```sh
 htmlview stop --all
-npm uninstall --global @sjunepark/htmlview
+prefix=$(cd "${HTMLVIEW_PREFIX:-$HOME/.local}" && pwd)
+case "$(readlink "$prefix/bin/htmlview")" in
+  "$prefix"/lib/htmlview/release.*/htmlview) unlink "$prefix/bin/htmlview" ;;
+  *) echo "Check the original installation prefix" >&2 ;;
+esac
 ```
+
+Inspect and remove obsolete release directories under `$HTMLVIEW_PREFIX/lib/htmlview` (default `~/.local/lib/htmlview`) after shutdown.
 
 A copied Agent Skill is managed separately. Remove it through the same agent
 and project or user scope in the Agent Skills installer when it is no longer
@@ -175,13 +146,3 @@ confirming its PID belongs to an unrelated process and no htmlview supervisor
 is active, remove the `supervisor.lock` directory and retry. Leave the rest of
 the state directory intact; the next supervisor recovers an inactive control
 socket, while annotation records and diagnostic logs remain available.
-
-## Release validation
-
-`pnpm run validate:package` packs the current tree, installs it into a clean
-temporary prefix, serves a fixture, starts its review shell, proves feedback
-state can be read and observer-driven entry changes are detected through the
-installed executable, repeats the same-artifact install, checks the native text
-version against `package.json`, and uninstalls it. The same tarball workflow
-runs in `node:22-bookworm` with
-`pnpm run validate:package:linux`.

@@ -1,8 +1,7 @@
 # Documentation
 
-The public documents describe the accepted `0.1.0` contract. Status banners
-identify work that is designed but not implemented. Repository plans are the
-source of truth for implementation progress.
+The CLI contract includes the 1.0.0 TOON migration.
+Repository plans are the source of truth for implementation progress.
 
 ## Canonical documents
 
@@ -18,7 +17,7 @@ source of truth for implementation progress.
 | [Install and remove](INSTALL.md)            | Consumer installation, upgrade, recovery, and removal operations              |
 | [Interoperability](INTEROPERABILITY.md)     | Browser-neutral URL handoff and externally supplied controller workflows      |
 | [Agent Skill](../skills/htmlview/SKILL.md)  | Manually invoked workflow for serving, review feedback, and lifecycle cleanup |
-| [Release operations](RELEASING.md)          | Release Please ownership, validation gates, and npm publication               |
+| [Release operations](RELEASING.md)          | Tagged builds, certification and GitHub publication                           |
 | [Decision index](decisions/README.md)       | ADR status, current applicability, and relationships                          |
 
 The [browser-origin evidence](validation/browser-origin.md) records why every
@@ -26,17 +25,16 @@ live surface receives a fresh `.localhost` authority.
 
 ## Repository-only maintenance documents
 
-The npm package excludes work plans. In the repository, use:
+The archive excludes work plans. In the repository, use:
 
-- [the implementation plan](https://github.com/sjunepark/htmlview/blob/main/PLAN.md)
+- [the implementation plan](https://github.com/cpaikr/htmlview/blob/main/PLAN.md)
   for current milestones, validation, blockers, and the next action;
-- [the Effect v4 plan](https://github.com/sjunepark/htmlview/blob/main/docs/plans/effect-v4-adoption.md)
+- [the Effect v4 plan](https://github.com/cpaikr/htmlview/blob/main/docs/plans/effect-v4-adoption.md)
   for the completed execution-model, native CLI, and logging migration; and
-- [the annotation MVP plan](https://github.com/sjunepark/htmlview/blob/main/docs/plans/annotation-mvp.md)
+- [the annotation MVP plan](https://github.com/cpaikr/htmlview/blob/main/docs/plans/annotation-mvp.md)
   for implementation sequencing and completion gates.
 
-Release maintainers should follow [release operations](RELEASING.md); Release
-Please owns generated release artifacts after its setup lands.
+Release maintainers should follow [release operations](RELEASING.md).
 
 ## Ownership rules
 

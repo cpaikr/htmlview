@@ -10,18 +10,37 @@ exists for browser-neutral HTTP behavior: root-relative assets, modules,
 fetches, stable origins, readiness, and lifecycle management. It does not
 install, launch, or automate a browser.
 
-## Status
+## Install
 
-Raw serving, the Effect CLI grammar, native output boundary, and foreground
-and private diagnostic seams, durable feedback, and the trusted review surface
-are implemented. Ready reviews now refresh automatically after confirmed entry
-or bounded linked-resource changes. A version-matched, manually invoked Agent
-Skill now ships with the CLI package. The complete release matrix passes;
-the implemented `0.1.0` contract is release-ready.
+Use [GitHub Releases](https://github.com/cpaikr/htmlview/releases) on macOS 13.5+
+or Linux with glibc 2.28+ (x64 or arm64). You need a POSIX shell, curl, tar,
+gzip, awk, standard Unix utilities and sha256sum or shasum. The archive includes
+Node.js. Supply your own browser.
 
-The public docs describe the implemented `0.1.0` contract. See the repository
-[`PLAN.md`](https://github.com/sjunepark/htmlview/blob/main/PLAN.md) for
-implementation truth.
+Before migrating from the old npm CLI, run its `htmlview stop --all`.
+Upgrade TOON readers to 4.4 or use `--json` for the new feedback format.
+Once v1.0.0 appears in Releases, download its installer. It detects the platform
+and verifies the archive against the release SHA-256 manifest before activation.
+
+```sh
+curl -fsSL https://github.com/cpaikr/htmlview/releases/download/v1.0.0/install.sh -o htmlview-install.sh &&
+  sh htmlview-install.sh
+export PATH="$HOME/.local/bin:$PATH"
+test -x "$HOME/.local/bin/htmlview"
+command -v htmlview
+htmlview --version
+htmlview --help
+```
+
+Expect `$HOME/.local/bin/htmlview` and `htmlview v1.0.0`. Add the export to
+your shell startup file and verify again in a new terminal. To upgrade, stop
+sessions and repeat with the desired release installer. See the
+[installation guide](docs/INSTALL.md) for custom prefixes, the optional Agent
+Skill, recovery and removal.
+
+The trusted review surface and raw server are implemented.
+Ready reviews now refresh automatically after confirmed entry
+or bounded linked-resource changes.
 
 ## Try the implemented workflows
 
@@ -40,12 +59,12 @@ Each command returns after the detached supervisor confirms its URL is ready.
 raw-session IDs; the other commands print byte-faithful raw URLs.
 Use `pnpm example:list` and `pnpm example:stop` to inspect or stop this
 checkout's example sessions. The committed
-[examples](https://github.com/sjunepark/htmlview/tree/main/examples) are also
+[examples](https://github.com/cpaikr/htmlview/tree/main/examples) are also
 black-box E2E fixtures.
 
 ## Product boundary
 
-The `0.1.0` release:
+With htmlview you can:
 
 - serve an HTML entry file and its local assets from loopback;
 - preserve the entry document and asset bytes on the raw route;

@@ -290,13 +290,10 @@ try {
     ).stdout,
   );
   const tarball = path.resolve(artifacts, packed.filename);
-  await checked("npm", [
-    "install",
-    "--global",
+  await checked(process.execPath, [
+    path.join(repository, "scripts/runtime.mjs"),
     tarball,
-    "--prefix",
     prefix,
-    "--ignore-scripts",
   ]);
   await git(["init", "--quiet"]);
   await git(["config", "user.name", "htmlview validation"]);

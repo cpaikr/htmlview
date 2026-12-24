@@ -3,7 +3,7 @@
 > **Status:** This is the accepted `0.1.0` target. Raw serving, Effect CLI,
 > foreground/private diagnostics, annotation runtime, and automatic
 > review refresh are implemented and release validation is complete.
-> See [the repository plan](https://github.com/sjunepark/htmlview/blob/main/PLAN.md)
+> See [the repository plan](https://github.com/cpaikr/htmlview/blob/main/PLAN.md)
 > for current publication status.
 
 ## Problem

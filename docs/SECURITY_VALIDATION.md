@@ -50,10 +50,8 @@ pass for the `0.1.0` release.
 
 ## `0.1.0` release evidence
 
-The macOS/current-platform, external browser-use, Node 22 Linux, installed
-review/observer lifecycle, audit, documentation, and resource-measurement
-evidence recorded in the repository implementation plan is complete. The
-registry and GitHub release state are tracked in that plan.
+See the [historical release](https://github.com/cpaikr/htmlview/releases/tag/v0.1.0).
+Each standalone version requires fresh [certification](RELEASING.md).
 
 ## Residual risks
 

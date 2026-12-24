@@ -616,9 +616,10 @@ function acquireOwnershipOrObserve(
 > {
   return Effect.gen(function* () {
     const deadline =
-      (yield* Clock.currentTimeMillis) + supervisorOwnershipWaitMilliseconds;
+      (yield* Clock.monotonicTimeNanos) +
+      BigInt(supervisorOwnershipWaitMilliseconds) * 1_000_000n;
     const attempt = Effect.gen(function* () {
-      if ((yield* Clock.currentTimeMillis) >= deadline)
+      if ((yield* Clock.monotonicTimeNanos) >= deadline)
         return yield* ownershipLockError(ownershipTimeoutError());
       const acquired = yield* Effect.result(acquireLock(paths, 100));
       if (Result.isSuccess(acquired))
