@@ -17,13 +17,15 @@ test("the distributed htmlview skill preserves its agent contract", async () => 
   assert.notEqual(frontmatter, null, "SKILL.md has no YAML frontmatter");
   assert.deepEqual(
     frontmatter[1].split("\n").map((line) => line.split(":", 1)[0]),
-    ["name", "description"],
+    ["name", "description", "disable-model-invocation"],
   );
   assert.match(frontmatter[1], /^name: htmlview$/m);
-  assert.match(
-    frontmatter[1],
-    /^description: "Manual htmlview workflow for serving and reviewing local HTML; use only when the user explicitly invokes \$htmlview\."$/m,
-  );
+  assert.match(frontmatter[1], /^disable-model-invocation: true$/m);
+  assert.match(frontmatter[1], /^description: .*Explicit invocation only\."$/m);
+  for (const command of ["$htmlview", "/htmlview"]) {
+    assert.ok(frontmatter[1].includes(command));
+    assert.ok(install.includes(`\`${command}\``));
+  }
   assert.match(skill, /htmlview <command> --help/);
   assert.match(skill, /narrowest serving grant/);
   assert.match(skill, /references\/review-loop\.md/);
