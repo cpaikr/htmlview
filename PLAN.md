@@ -1,6 +1,6 @@
 # Implementation plan
 
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Current release: [standalone v1.0.0](https://github.com/cpaikr/htmlview/releases/tag/v1.0.0)
 - Active milestone: none
 
@@ -15,6 +15,9 @@ representation automatically so the human can continue the feedback loop
 without a manual reload.
 
 ## Current state
+
+The unreleased skill requires explicit invocation in Codex and Claude Code.
+The documentation tests check both controls and the installation instructions.
 
 PR #14 is retired. The migration incorporates #16, including monotonic
 ownership contention deadlines and completion of acquired lock writes.

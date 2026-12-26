@@ -35,9 +35,9 @@ npx skills add "$skill_source" --skill htmlview --copy --global
 Choose only the intended scope; the installer may prompt for the target agent.
 The installed skill delegates command syntax to the installed CLI's live help
 and adds the serving-grant, browser-handoff, durable-feedback, and cleanup
-process that spans commands. Invoke it explicitly as `$htmlview`; its OpenAI
-metadata disables implicit invocation, and its portable description carries the
-same rule for other clients.
+process that spans commands. Invoke it with `$htmlview` in Codex or `/htmlview`
+in Claude Code. The skill sets both clients to manual invocation. Earlier
+archives may have only the Codex setting.
 
 ## Review an installed page
 

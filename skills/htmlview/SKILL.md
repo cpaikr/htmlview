@@ -1,6 +1,7 @@
 ---
 name: htmlview
-description: "Manual htmlview workflow for serving and reviewing local HTML; use only when the user explicitly invokes $htmlview."
+description: "Serve and review local HTML with $htmlview in Codex or /htmlview in Claude Code. Explicit invocation only."
+disable-model-invocation: true
 ---
 
 # htmlview

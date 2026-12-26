@@ -140,9 +140,7 @@ output, and waits for descendant-held pipes to close before cleanup.
 The package ships a portable, manually invoked skill at
 [`skills/htmlview`](../skills/htmlview/SKILL.md). Install the version-matched
 copy through the [installation workflow](INSTALL.md#install-the-agent-skill),
-then invoke it as `$htmlview`. Its OpenAI metadata disables implicit invocation.
-The portable skill description carries the same explicit-invocation rule for
-clients that do not consume that metadata.
+then invoke it explicitly with `$htmlview` in Codex or `/htmlview` in Claude Code.
 
 The skill keeps `htmlview --help` and each subcommand's live help authoritative
 for syntax. It adds the cross-command process that help alone cannot carry:
